@@ -1,0 +1,31 @@
+pipeline {
+    agent any
+    tools{
+        jdk 'JAVA_HOME'
+        maven 'MAVEN_HOME'
+    }
+    stages {
+        stage('git repo & clean') {
+            steps {
+                bat "rmdir /s /q maven-java-lab || exit 0"
+                bat "git clone https://github.com/Varun052111/maven-java-lab.git"
+                bat "mvn clean -f maven-java-lab/pom.xml"
+            }
+        }
+        stage('install') {
+            steps {
+                bat "mvn install -f maven-java-lab/pom.xml" 
+            }
+        }
+        stage('test') {
+            steps {
+                bat "mvn test -f maven-java-lab/pom.xml"
+            }
+        }
+        stage('package') {
+            steps {
+                bat "mvn package -f maven-java-lab/pom.xml"
+            }
+        }
+    }
+}
